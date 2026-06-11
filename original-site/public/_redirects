@@ -1,0 +1,4 @@
+# Single Page Application Routing für React
+# Spezifische Routen explizit definieren
+/impressum    /index.html   200
+/datenschutz    /index.html   200

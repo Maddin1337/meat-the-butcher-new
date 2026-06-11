@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --coal: #0d0b09;
+  --bone: #ede5da;
+  --ember: #c41e3a;
+  --glow: #ff6b2b;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--coal);
+  color: var(--bone);
+  font-family: 'Instrument Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--bone);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0b09;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c241d;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ember);
+}
+
+/* Körnung über der ganzen Seite für filmischen Look */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -100%;
+  z-index: 80;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.05;
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(3%, 3%); }
+}
+
+/* Outline-Typo für riesige Hintergrund-Wörter */
+.text-outline {
+  -webkit-text-stroke: 1px rgba(237, 229, 218, 0.22);
+  color: transparent;
+}
+
+.text-outline-ember {
+  -webkit-text-stroke: 1px rgba(196, 30, 58, 0.55);
+  color: transparent;
+}
+
+/* Hero: „the“ lesbar über dem roten Grill (Mobile) */
+@media (max-width: 767px) {
+  .hero-the {
+    text-shadow:
+      0 0 20px rgba(13, 11, 9, 0.9),
+      0 2px 8px rgba(13, 11, 9, 0.85);
+  }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee 46s linear infinite;
+}
+
+/* Glut-Puls für CTAs */
+@keyframes ember-pulse {
+  0%, 100% { box-shadow: 0 0 24px rgba(196, 30, 58, 0.35), 0 0 64px rgba(255, 107, 43, 0.12); }
+  50% { box-shadow: 0 0 40px rgba(196, 30, 58, 0.6), 0 0 96px rgba(255, 107, 43, 0.25); }
+}
+
+.ember-pulse {
+  animation: ember-pulse 2.6s ease-in-out infinite;
+}
+
+/* Scroll-Hinweis */
+@keyframes scroll-dot {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(16px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+.scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+/* Bild-Hover in der Galerie */
+.gallery-card img {
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+.gallery-card:hover img {
+  transform: scale(1.07);
+  filter: saturate(1.15);
+}
+
+/* Reduzierte Bewegung respektieren */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-slow,
+  .ember-pulse,
+  .scroll-dot,
+  .grain::after {
+    animation: none !important;
+  }
+}
