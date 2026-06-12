@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { scrollToSection } from '../lib/lenis';
+import { scrollToSection, scrollToTop } from '../lib/lenis';
 
 const NAV = [
   { id: 'hero', label: 'Home' },
@@ -21,7 +21,11 @@ export default function Header() {
 
   const go = (id: string) => {
     setOpen(false);
-    scrollToSection(id);
+    if (id === 'hero') {
+      scrollToTop();
+    } else {
+      scrollToSection(id);
+    }
   };
 
   return (

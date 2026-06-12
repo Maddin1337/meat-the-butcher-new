@@ -70,7 +70,12 @@ export default function Hero() {
 
       tl.to('.hero-line-1', { yPercent: -46, opacity: 0.12, ease: 'none', duration: 0.34 }, 0)
         .to('.hero-line-2', { yPercent: 46, opacity: 0.12, ease: 'none', duration: 0.34 }, 0)
-        .to(['.hero-sub', '.hero-cta', '.hero-scrollhint'], { opacity: 0, y: -30, duration: 0.18 }, 0)
+        .fromTo(
+          ['.hero-sub', '.hero-cta', '.hero-scrollhint'],
+          { opacity: 1, y: 0 },
+          { opacity: 0, y: -30, duration: 0.18, immediateRender: false },
+          0
+        )
         .fromTo(
           '.hero-phase2',
           { opacity: 0, y: 60 },
@@ -137,16 +142,16 @@ export default function Hero() {
 
       {/* UI-Ebene */}
       <div className="pointer-events-none absolute inset-0 z-30">
-        <p className="hero-sub absolute bottom-[12vh] left-5 max-w-[18rem] font-body text-sm leading-relaxed text-bone-dim md:bottom-[10vh] md:left-10 md:max-w-xs md:text-base">
+        <p className="hero-sub absolute bottom-[27vh] left-5 right-5 max-w-none text-center font-body text-sm leading-relaxed text-bone-dim md:bottom-[10vh] md:left-10 md:right-auto md:max-w-xs md:text-left md:text-base">
           Ultimative Grill- und BBQ-Erlebnisse im{' '}
           <em className="font-serif text-bone">„Open Kitchen Style"</em> — Ihr professioneller
           Catering Service in Euskirchen, Region Euskirchen und Umgebung.
         </p>
 
-        <div className="hero-cta pointer-events-auto absolute bottom-[12vh] right-5 md:bottom-[10vh] md:right-10">
+        <div className="hero-cta pointer-events-auto absolute bottom-[14vh] left-5 right-5 md:bottom-[10vh] md:left-auto md:right-10">
           <button
             onClick={() => scrollToSection('contact')}
-            className="ember-pulse group flex items-center gap-3 bg-ember px-7 py-4 font-display text-xl tracking-[0.2em] text-bone transition-colors duration-300 hover:bg-ember-light"
+            className="ember-pulse group flex w-full items-center justify-center gap-3 bg-ember px-7 py-4 font-display text-xl tracking-[0.2em] text-bone transition-colors duration-300 hover:bg-ember-light md:w-auto md:justify-start"
           >
             JETZT ANFRAGEN
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -163,7 +168,7 @@ export default function Hero() {
         </div>
 
         {/* Phase 2: erscheint, während sich der Deckel öffnet */}
-        <div className="hero-phase2 absolute right-5 top-1/2 max-w-md -translate-y-1/2 text-right opacity-0 md:right-[7vw]">
+        <div className="hero-phase2 absolute right-5 top-[62%] max-w-md -translate-y-1/2 text-right opacity-0 md:top-1/2 md:right-[7vw]">
           <p className="font-serif text-4xl italic leading-tight text-bone md:text-6xl">
             Feuer.
             <br />
