@@ -17,11 +17,18 @@ export default function Gallery() {
 
   /* Horizontale Scroll-Strecke */
   useEffect(() => {
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+
+    /* Der gepinnte Horizontal-Scroll läuft NUR auf Desktop.
+       Auf Touch-Geräten (iOS) ist ScrollTrigger-Pinning mit `position: fixed`,
+       Momentum-Scrolling und der dynamischen Adressleiste (100vh ändert sich)
+       unzuverlässig – die Sektion bleibt hängen und blockiert das vertikale
+       Scrollen. Mobil wird die Reihe stattdessen nativ horizontal geswipet. */
+    mm.add('(min-width: 768px)', () => {
       const track = trackRef.current;
       if (!track) return;
       const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-      gsap.to(track, {
+      const tween = gsap.to(track, {
         x: () => -getDistance(),
         ease: 'none',
         scrollTrigger: {
@@ -34,6 +41,31 @@ export default function Gallery() {
         },
       });
 
+      /* Die Showcase-Bilder laden verzögert nach – erst dann steht die echte
+         Track-Breite fest. ScrollTrigger muss danach neu vermessen. */
+      const showcaseImgs = Array.from(
+        ref.current?.querySelectorAll<HTMLImageElement>('.gallery-horizontal img') ?? []
+      );
+      const refresh = () => ScrollTrigger.refresh();
+      const pending = showcaseImgs.filter((img) => !img.complete);
+      pending.forEach((img) => {
+        img.addEventListener('load', refresh);
+        img.addEventListener('error', refresh);
+      });
+
+      return () => {
+        pending.forEach((img) => {
+          img.removeEventListener('load', refresh);
+          img.removeEventListener('error', refresh);
+        });
+        tween.scrollTrigger?.kill();
+        tween.kill();
+        gsap.set(track, { clearProps: 'transform,translate' });
+      };
+    });
+
+    /* Einblend-Animation der Bilderwand – auf allen Viewports. */
+    const ctx = gsap.context(() => {
       gsap.fromTo(
         '.gallery-grid-item',
         { opacity: 0, y: 50 },
@@ -48,24 +80,8 @@ export default function Gallery() {
       );
     }, ref);
 
-    /* Die Showcase-Bilder laden verzögert nach – erst dann steht die echte
-       Track-Breite fest. ScrollTrigger muss danach neu vermessen, sonst bleibt
-       die horizontale Scroll-Strecke (und damit das vertikale Scrollen) hängen. */
-    const showcaseImgs = Array.from(
-      ref.current?.querySelectorAll<HTMLImageElement>('.gallery-horizontal img') ?? []
-    );
-    const refresh = () => ScrollTrigger.refresh();
-    const pending = showcaseImgs.filter((img) => !img.complete);
-    pending.forEach((img) => {
-      img.addEventListener('load', refresh);
-      img.addEventListener('error', refresh);
-    });
-
     return () => {
-      pending.forEach((img) => {
-        img.removeEventListener('load', refresh);
-        img.removeEventListener('error', refresh);
-      });
+      mm.revert();
       ctx.revert();
     };
   }, []);
@@ -98,8 +114,8 @@ export default function Gallery() {
 
   return (
     <section ref={ref} id="gallery" className="relative bg-coal-lighter">
-      {/* Horizontale Showcase-Strecke */}
-      <div className="gallery-horizontal h-screen overflow-hidden">
+      {/* Horizontale Showcase-Strecke (Desktop: gepinnt, Mobil: nativer Swipe) */}
+      <div className="gallery-horizontal h-[82vh] overflow-x-auto overflow-y-hidden md:h-screen md:overflow-hidden">
         <div ref={trackRef} className="flex h-full w-max items-center gap-6 px-5 md:gap-10 md:px-10">
           <div className="flex w-[80vw] shrink-0 flex-col justify-center md:w-[36vw]">
             <p className="mb-4 font-body text-xs font-medium uppercase tracking-[0.45em] text-ember-light">
