@@ -1,1 +1,15 @@
-/*    /index.html   200
+# Apex → www
+https://meatthebutcher.de/* https://www.meatthebutcher.de/:splat 301
+
+# Trailing slashes für statische KI-/SEO-Seiten
+/faq /faq/ 301
+/bbq-catering-euskirchen /bbq-catering-euskirchen/ 301
+
+# SPA-Routen (Trailing Slash nötig für Cloudflare Pages)
+/impressum /impressum/ 301
+/datenschutz /datenschutz/ 301
+/impressum/ /index.html 200
+/datenschutz/ /index.html 200
+
+# SPA-Fallback
+/* /index.html 200

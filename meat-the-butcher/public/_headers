@@ -1,0 +1,46 @@
+# Vite-Bundles (content-gehasht → sicher lang cachen)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Galerie-Bilder
+/gallery/*
+  Cache-Control: public, max-age=2592000
+
+# Statische Medien im Root (ohne /gallery/* — dort greift eigene Regel)
+/*.png
+  Cache-Control: public, max-age=2592000
+
+/*.jpg
+  Cache-Control: public, max-age=2592000
+
+/*.mp4
+  Cache-Control: public, max-age=2592000
+
+/*.svg
+  Cache-Control: public, max-age=2592000
+
+/burger.webp
+  Cache-Control: public, max-age=2592000
+
+/grill-beach.webp
+  Cache-Control: public, max-age=2592000
+
+/lasse-mo.webp
+  Cache-Control: public, max-age=2592000
+
+/logo-meatthebutcher.webp
+  Cache-Control: public, max-age=2592000
+
+# KI-/SEO-Dateien
+/llms.txt
+  Cache-Control: public, max-age=86400
+
+/llms-full.txt
+  Cache-Control: public, max-age=86400
+
+/sitemap.xml
+  Cache-Control: public, max-age=86400
+
+# SPA-Shell — nach Deploys schnell aktualisieren
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate

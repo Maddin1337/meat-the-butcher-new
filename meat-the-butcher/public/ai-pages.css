@@ -1,0 +1,131 @@
+:root {
+  --coal: #0d0b09;
+  --bone: #ede5da;
+  --bone-dim: #a89e94;
+  --ember: #c41e3a;
+  --ember-light: #e85d4a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--coal);
+  color: var(--bone);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ember-light);
+}
+
+a:hover {
+  color: var(--ember);
+}
+
+.wrap {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 4rem;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+h1 em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  color: var(--ember-light);
+}
+
+.lead {
+  margin: 0 0 2.5rem;
+  font-size: 1.125rem;
+  color: var(--bone-dim);
+}
+
+h2 {
+  margin: 2.5rem 0 1rem;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+p,
+li {
+  color: var(--bone-dim);
+}
+
+ul {
+  padding-left: 1.25rem;
+}
+
+.faq-item {
+  margin-bottom: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(237, 229, 218, 0.1);
+}
+
+.faq-item h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--ember);
+  color: var(--bone);
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.cta:hover {
+  background: var(--ember-light);
+  color: var(--bone);
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(237, 229, 218, 0.1);
+  font-size: 0.8rem;
+  color: var(--bone-dim);
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+footer a {
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+}

@@ -8,7 +8,19 @@ export default function Footer() {
           <p className="font-body text-xs text-bone-dim">
             © {new Date().getFullYear()} Meat the Butcher. Alle Rechte vorbehalten.
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
+            <a
+              href="/bbq-catering-euskirchen/"
+              className="font-body text-xs uppercase tracking-[0.2em] text-bone-dim transition-colors hover:text-ember-light"
+            >
+              BBQ Catering
+            </a>
+            <a
+              href="/faq/"
+              className="font-body text-xs uppercase tracking-[0.2em] text-bone-dim transition-colors hover:text-ember-light"
+            >
+              FAQ
+            </a>
             <Link
               to="/impressum"
               className="font-body text-xs uppercase tracking-[0.2em] text-bone-dim transition-colors hover:text-ember-light"
