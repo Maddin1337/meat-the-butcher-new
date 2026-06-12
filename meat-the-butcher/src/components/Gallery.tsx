@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GALLERY_IDS, galleryAlt, galleryImage, galleryThumb } from '../config/gallery';
 
 const SHOWCASE_COUNT = 8;
@@ -19,7 +20,7 @@ export default function Gallery() {
     const ctx = gsap.context(() => {
       const track = trackRef.current;
       if (!track) return;
-      const getDistance = () => track.scrollWidth - window.innerWidth;
+      const getDistance = () => Math.max(0, track.scrollWidth - window.innerWidth);
       gsap.to(track, {
         x: () => -getDistance(),
         ease: 'none',
@@ -46,7 +47,27 @@ export default function Gallery() {
         }
       );
     }, ref);
-    return () => ctx.revert();
+
+    /* Die Showcase-Bilder laden verzögert nach – erst dann steht die echte
+       Track-Breite fest. ScrollTrigger muss danach neu vermessen, sonst bleibt
+       die horizontale Scroll-Strecke (und damit das vertikale Scrollen) hängen. */
+    const showcaseImgs = Array.from(
+      ref.current?.querySelectorAll<HTMLImageElement>('.gallery-horizontal img') ?? []
+    );
+    const refresh = () => ScrollTrigger.refresh();
+    const pending = showcaseImgs.filter((img) => !img.complete);
+    pending.forEach((img) => {
+      img.addEventListener('load', refresh);
+      img.addEventListener('error', refresh);
+    });
+
+    return () => {
+      pending.forEach((img) => {
+        img.removeEventListener('load', refresh);
+        img.removeEventListener('error', refresh);
+      });
+      ctx.revert();
+    };
   }, []);
 
   /* Lightbox-Steuerung */
