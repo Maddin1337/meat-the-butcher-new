@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name=meatthebutcher --commit-dirty=true",
-    "deploy:preview": "npm run build && wrangler pages deploy dist --project-name=meat-the-butcher-new --commit-dirty=true"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=meatthebutcher --branch=main --commit-hash=$(git -C .. rev-parse HEAD) --commit-message=\"$(git -C .. log -1 --pretty=%s)\"",
+    "deploy:preview": "npm run build && wrangler pages deploy dist --project-name=meat-the-butcher-new --branch=main --commit-hash=$(git -C .. rev-parse HEAD) --commit-message=\"$(git -C .. log -1 --pretty=%s)\""
   },
   "devDependencies": {
     "@types/react": "^19.2.17",
