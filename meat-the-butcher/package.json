@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=meat-the-butcher-new"
   },
   "devDependencies": {
     "@types/react": "^19.2.17",
@@ -16,7 +17,8 @@
     "postcss": "^8.5.15",
     "tailwindcss": "^3.4.19",
     "typescript": "~6.0.2",
-    "vite": "^8.0.12"
+    "vite": "^8.0.12",
+    "wrangler": "^4.100.0"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

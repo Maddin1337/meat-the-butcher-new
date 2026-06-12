@@ -68,7 +68,7 @@ export default function App() {
   }, [location.pathname]);
 
   return (
-    <div className="grain">
+    <div>
       <Suspense
         fallback={
           <div className="flex min-h-screen items-center justify-center bg-coal">

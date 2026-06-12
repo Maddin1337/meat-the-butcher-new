@@ -43,7 +43,7 @@ export default function Social() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-5 md:px-10">
+      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="social-reveal mb-14">
           <p className="mb-4 font-body text-xs font-medium uppercase tracking-[0.45em] text-ember-light">
             Social Media
@@ -63,7 +63,7 @@ export default function Social() {
               href={l.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="social-reveal group flex items-center justify-between px-2 py-8 transition-colors duration-300 hover:bg-ember/10 md:px-6 md:py-10"
+              className="social-reveal group flex items-center justify-between py-8 transition-colors duration-300 hover:bg-ember/10 md:py-10"
             >
               <div className="flex items-baseline gap-5 md:gap-10">
                 <span className="font-display text-4xl tracking-wide text-bone transition-colors duration-300 group-hover:text-ember-light md:text-6xl">
