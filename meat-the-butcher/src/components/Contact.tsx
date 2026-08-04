@@ -137,6 +137,28 @@ export default function Contact() {
           </p>
         </div>
 
+        {/* Auffälliger Hinweis: aktuell hohe Nachfrage */}
+        <div
+          role="status"
+          className="contact-reveal ember-pulse mb-16 border-2 border-ember bg-ember/10 px-6 py-6 md:mb-20 md:px-10 md:py-8"
+        >
+          <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ember font-display text-3xl leading-none text-bone">
+              !
+            </span>
+            <div>
+              <p className="font-display text-2xl leading-tight tracking-[0.16em] text-bone md:text-3xl">
+                AKTUELL SEHR HOHE NACHFRAGE
+              </p>
+              <p className="mt-2 font-body text-base leading-relaxed text-bone-dim md:text-lg">
+                Die Bearbeitung eurer Anfrage kann derzeit{' '}
+                <strong className="font-semibold text-ember-light">bis zu 14 Tage</strong> dauern.
+                Wir melden uns so schnell wie möglich — bitte habt etwas Geduld.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[2fr_3fr] lg:gap-20">
           {/* Kontakt-Infos */}
           <div className="contact-reveal space-y-10">
@@ -258,7 +280,9 @@ export default function Contact() {
               ANFRAGE ERFOLGREICH GESENDET
             </h3>
             <p className="mt-4 font-body text-bone-dim">
-              Vielen Dank! Wir melden uns in Kürze bei Ihnen.
+              Vielen Dank! Aufgrund der aktuell hohen Nachfrage kann die Bearbeitung{' '}
+              <strong className="font-semibold text-ember-light">bis zu 14 Tage</strong> dauern — wir
+              melden uns so schnell wie möglich bei Ihnen.
             </p>
             <button
               onClick={() => setSuccess(false)}

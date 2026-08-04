@@ -31,7 +31,7 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        className={`fixed inset-x-0 top-11 z-50 transition-all duration-500 md:top-12 ${
           scrolled ? 'bg-coal/85 py-3 backdrop-blur-md' : 'bg-transparent py-5'
         }`}
       >
@@ -88,7 +88,7 @@ export default function Header() {
 
       {/* Mobile-Menü */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-coal/97 backdrop-blur-xl transition-all duration-500 lg:hidden ${
+        className={`fixed inset-x-0 bottom-0 top-11 z-40 flex flex-col items-center justify-center gap-6 bg-coal/97 backdrop-blur-xl transition-all duration-500 md:top-12 lg:hidden ${
           open ? 'visible opacity-100' : 'invisible opacity-0'
         }`}
       >

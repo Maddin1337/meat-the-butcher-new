@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { setLenis } from './lib/lenis';
 
+import NoticeBanner from './components/NoticeBanner';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Marquee from './components/Marquee';
@@ -24,6 +25,7 @@ gsap.registerPlugin(ScrollTrigger);
 function HomePage() {
   return (
     <>
+      <NoticeBanner />
       <Header />
       <main id="main-content">
         <Hero />
