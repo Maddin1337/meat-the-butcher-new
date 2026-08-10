@@ -22,6 +22,12 @@ const Datenschutz = lazy(() => import('./pages/Datenschutz'));
 
 gsap.registerPlugin(ScrollTrigger);
 
+/* Android/iOS blenden beim Scrollen ihre Adressleiste ein und aus. Das feuert
+   ein echtes resize-Event, woraufhin ScrollTrigger alle Trigger neu vermisst –
+   mitten im Scrollen. Gepinnte Sektionen springen dadurch oder bleiben hängen.
+   `ignoreMobileResize` unterdrückt genau diese Höhen-Resizes. */
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 function HomePage() {
   return (
     <>

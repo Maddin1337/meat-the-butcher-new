@@ -1,6 +1,6 @@
 export const GOOGLE_REVIEWS = {
   ratingValue: '5.0',
-  reviewCount: '33',
+  reviewCount: '63',
   bestRating: '5',
   worstRating: '1',
 } as const;

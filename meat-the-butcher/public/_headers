@@ -6,6 +6,10 @@
 /gallery/*
   Cache-Control: public, max-age=2592000
 
+# Hero-Frame-Sequenz (Grill-Scrub auf Mobil) – ändert sich nur mit dem Video
+/hero-frames/*
+  Cache-Control: public, max-age=2592000
+
 # Statische Medien im Root (ohne /gallery/* — dort greift eigene Regel)
 /*.png
   Cache-Control: public, max-age=2592000

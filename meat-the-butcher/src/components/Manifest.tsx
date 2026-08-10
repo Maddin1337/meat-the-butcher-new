@@ -6,7 +6,7 @@ const STATEMENT =
 
 const STATS = [
   { end: 5, decimals: 1, suffix: '', label: 'Google-Bewertung' },
-  { end: 33, decimals: 0, suffix: '+', label: 'Begeisterte Bewertungen' },
+  { end: 63, decimals: 0, suffix: '+', label: 'Begeisterte Bewertungen' },
   { end: 100, decimals: 0, suffix: '%', label: 'Leidenschaft & Handwerk' },
 ];
 
